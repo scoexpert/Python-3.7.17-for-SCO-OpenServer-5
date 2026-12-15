@@ -25,7 +25,7 @@ working `pthread_create`, and OpenServer's libc exports no `pthread_*` at
 all. The only threading on the box was GNU Pth, which is cooperative: no
 preemption, and one blocking system call stops every thread.
 
-That changed with [FSU pthreads 3.14](https://github.com/tachytelic/FSU-Pthreads-3.14-for-SCO-OpenServer-5),
+That changed with [FSU pthreads 3.14](https://github.com/scoexpert/FSU-Pthreads-3.14-for-SCO-OpenServer-5),
 which gives 5.0.7 real preemptive threads with I/O that blocks only the
 calling thread. This build is its first consumer, and finding what it took
 to run turned up three bugs in the threads library and two in the platform.
@@ -46,7 +46,7 @@ operator, positional-only parameters, `match`/`case`, and the 3.9 generics.
 
 ## Install
 
-> **Fresh SCO box?** Install [curl with TLS](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+> **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
 > first. That is the only file that has to be transferred with `scp`;
 > everything else is then fetched over HTTPS from GitHub.
 
@@ -55,7 +55,7 @@ first and unpack somewhere with room.
 
 ```sh
 # On the SCO box
-/usr/local/bin/curl -LO https://github.com/tachytelic/Python-3.7.17-for-SCO-OpenServer-5/releases/download/v1.0.1/python-3.7.17-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Python-3.7.17-for-SCO-OpenServer-5/releases/download/v1.0.1/python-3.7.17-sco.tar.gz
 gtar xzf python-3.7.17-sco.tar.gz
 mv py_install /usr/local/python-3.7.17
 ln -s /usr/local/python-3.7.17/bin/python3 /usr/local/bin/python3
@@ -225,7 +225,7 @@ This is a **native build**. Run it on the SCO box, not on a cross host.
 
 - **GCC 3.4.6 or later** on the box. The stock 2.95.3 is C89 only.
   `build.sh` refuses it.
-- **[FSU pthreads 3.14](https://github.com/tachytelic/FSU-Pthreads-3.14-for-SCO-OpenServer-5)** installed at
+- **[FSU pthreads 3.14](https://github.com/scoexpert/FSU-Pthreads-3.14-for-SCO-OpenServer-5)** installed at
   `/usr/local/fsu-pthreads-3.14/{include,lib}`, built with `-DDEF_RR`.
   `build.sh` refuses to continue without it, because a 3.7 interpreter
   without threads cannot be built at all.
@@ -350,13 +350,13 @@ The patches and build script here are released under the MIT license. See
 
 ## See also
 
-- [FSU pthreads 3.14 for OpenServer 5.0.7](https://github.com/tachytelic/FSU-Pthreads-3.14-for-SCO-OpenServer-5)
+- [FSU pthreads 3.14 for OpenServer 5.0.7](https://github.com/scoexpert/FSU-Pthreads-3.14-for-SCO-OpenServer-5)
   gives this build its threads, and is where the threading limits are
   documented.
-- [Python 3.6.15 for SCO](https://github.com/tachytelic/Python-3.6.15-for-SCO-OpenServer-5)
+- [Python 3.6.15 for SCO](https://github.com/scoexpert/Python-3.6.15-for-SCO-OpenServer-5)
   is the unthreaded predecessor, and still the right choice on a box with
   no threads library installed.
-- [curl 7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
+- [curl 7.88.1 for SCO](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
   provides the CA bundle this build wants for HTTPS.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/)
   including bash, rsync, tar and xz, with notes on running these systems
