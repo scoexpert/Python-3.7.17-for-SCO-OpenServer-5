@@ -1,5 +1,7 @@
 # Python 3.7.17 for SCO OpenServer 5
 
+> **All our Python 3 versions are now in one place: [Python for SCO OpenServer 5](https://github.com/scoexpert/Python-for-SCO-OpenServer-5).** Use Python 3.14 for anything new. This 3.7.17 page is kept for its notes and source changes, and its downloads still work.
+
 A working build of [Python 3.7.17](https://www.python.org/) (June 2023, the
 final 3.7 release) for **SCO OpenServer 5.0.7**, **with real threads**,
 TLS via OpenSSL 1.0.2q, and `sqlite3`.
